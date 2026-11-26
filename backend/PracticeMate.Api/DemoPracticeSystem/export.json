@@ -1,0 +1,378 @@
+{
+  "_comment": "Synthetic demo data standing in for an export from the practice system. No real people. Appointments use dayOffset relative to today so the demo always looks current.",
+  "system": "Demo Practice System 4.2",
+  "staff": [
+    {
+      "id": "S1",
+      "firstName": "Martin",
+      "lastName": "Weber",
+      "role": "GP"
+    },
+    {
+      "id": "S2",
+      "firstName": "Elena",
+      "lastName": "Rossi",
+      "role": "GP"
+    },
+    {
+      "id": "S3",
+      "firstName": "Nadine",
+      "lastName": "Favre",
+      "role": "Practice nurse"
+    },
+    {
+      "id": "S4",
+      "firstName": "Petra",
+      "lastName": "Baumann",
+      "role": "Medical practice assistant"
+    },
+    {
+      "id": "S5",
+      "firstName": "Thomas",
+      "lastName": "Egli",
+      "role": "Practice manager"
+    }
+  ],
+  "patients": [
+    {
+      "id": "P1001",
+      "firstName": "Anna",
+      "lastName": "Müller",
+      "dateOfBirth": "1981-03-14",
+      "sex": "F",
+      "address": "Seestrasse 12, 8002 Zürich",
+      "phone": "+41 79 412 33 18",
+      "email": "anna.mueller@example.ch",
+      "nationalId": "756.4821.3390.17",
+      "registeredGp": "Dr Martin Weber"
+    },
+    {
+      "id": "P1002",
+      "firstName": "Luca",
+      "lastName": "Bernasconi",
+      "dateOfBirth": "1958-11-02",
+      "sex": "M",
+      "address": "Via Nassa 7, 6900 Lugano",
+      "phone": "+41 76 555 20 41",
+      "email": "luca.bernasconi@example.ch",
+      "nationalId": "756.1934.7712.08",
+      "registeredGp": "Dr Elena Rossi"
+    },
+    {
+      "id": "P1003",
+      "firstName": "Sophie",
+      "lastName": "Dubois",
+      "dateOfBirth": "1994-07-23",
+      "sex": "F",
+      "address": "Rue du Lac 14, 1003 Lausanne",
+      "phone": "+41 78 301 77 65",
+      "email": "sophie.dubois@example.ch",
+      "nationalId": "756.9020.4471.55",
+      "registeredGp": "Dr Elena Rossi"
+    },
+    {
+      "id": "P1004",
+      "firstName": "Hans",
+      "lastName": "Keller",
+      "dateOfBirth": "1946-01-30",
+      "sex": "M",
+      "address": "Bahnhofstrasse 45, 8001 Zürich",
+      "phone": "+41 44 211 90 12",
+      "email": "hans.keller@example.ch",
+      "nationalId": "756.3310.5527.91",
+      "registeredGp": "Dr Martin Weber"
+    },
+    {
+      "id": "P1005",
+      "firstName": "Fatima",
+      "lastName": "Haddad",
+      "dateOfBirth": "1989-09-09",
+      "sex": "F",
+      "address": "Langstrasse 101, 8004 Zürich",
+      "phone": "+41 79 880 14 02",
+      "email": "f.haddad@example.ch",
+      "nationalId": "756.7745.1203.66",
+      "registeredGp": "Dr Martin Weber"
+    },
+    {
+      "id": "P1006",
+      "firstName": "James",
+      "lastName": "O'Connor",
+      "dateOfBirth": "1975-05-17",
+      "sex": "M",
+      "address": "Zollikerstrasse 8, 8008 Zürich",
+      "phone": "+41 76 233 48 90",
+      "email": "james.oconnor@example.com",
+      "nationalId": "756.5512.8840.23",
+      "registeredGp": "Dr Elena Rossi"
+    },
+    {
+      "id": "P1007",
+      "firstName": "Marta",
+      "lastName": "Kowalska",
+      "dateOfBirth": "2001-12-05",
+      "sex": "F",
+      "address": "Birmensdorferstrasse 220, 8003 Zürich",
+      "phone": "+41 78 644 09 37",
+      "email": "marta.kowalska@example.ch",
+      "nationalId": "756.6601.2298.74",
+      "registeredGp": "Dr Martin Weber"
+    },
+    {
+      "id": "P1008",
+      "firstName": "Reto",
+      "lastName": "Zimmermann",
+      "dateOfBirth": "1963-08-21",
+      "sex": "M",
+      "address": "Dorfstrasse 3, 8702 Zollikon",
+      "phone": "+41 79 207 61 55",
+      "email": "reto.zimmermann@example.ch",
+      "nationalId": "756.2087.9934.12",
+      "registeredGp": "Dr Elena Rossi"
+    },
+    {
+      "id": "P1009",
+      "firstName": "Chiara",
+      "lastName": "Bianchi",
+      "dateOfBirth": "1998-02-11",
+      "sex": "F",
+      "address": "Hardstrasse 60, 8005 Zürich",
+      "phone": "+41 76 918 25 70",
+      "email": "chiara.bianchi@example.ch",
+      "nationalId": "756.8450.6617.39",
+      "registeredGp": "Dr Martin Weber"
+    },
+    {
+      "id": "P1010",
+      "firstName": "Ursula",
+      "lastName": "Meier",
+      "dateOfBirth": "1939-06-18",
+      "sex": "F",
+      "address": "Kirchgasse 9, 8001 Zürich",
+      "phone": "+41 44 380 55 21",
+      "email": "",
+      "nationalId": "756.1177.4402.85",
+      "registeredGp": "Dr Martin Weber"
+    },
+    {
+      "id": "P1011",
+      "firstName": "Noah",
+      "lastName": "Schmid",
+      "dateOfBirth": "2017-04-03",
+      "sex": "M",
+      "address": "Seestrasse 12, 8002 Zürich",
+      "phone": "+41 79 412 33 18",
+      "email": "anna.mueller@example.ch",
+      "nationalId": "756.9933.0158.46",
+      "registeredGp": "Dr Elena Rossi"
+    },
+    {
+      "id": "P1012",
+      "firstName": "Priya",
+      "lastName": "Nair",
+      "dateOfBirth": "1986-10-27",
+      "sex": "F",
+      "address": "Wehntalerstrasse 14, 8057 Zürich",
+      "phone": "+41 78 720 36 84",
+      "email": "priya.nair@example.com",
+      "nationalId": "756.4409.7721.60",
+      "registeredGp": "Dr Elena Rossi"
+    },
+    {
+      "id": "P1013",
+      "firstName": "Daniel",
+      "lastName": "Frei",
+      "dateOfBirth": "1970-12-12",
+      "sex": "M",
+      "address": "Albisstrasse 77, 8038 Zürich",
+      "phone": "+41 79 135 82 06",
+      "email": "daniel.frei@example.ch",
+      "nationalId": "756.7026.3345.98",
+      "registeredGp": "Dr Martin Weber"
+    },
+    {
+      "id": "P1014",
+      "firstName": "Élodie",
+      "lastName": "Girard",
+      "dateOfBirth": "1992-03-29",
+      "sex": "F",
+      "address": "Chemin des Vignes 5, 1009 Pully",
+      "phone": "+41 76 402 19 53",
+      "email": "elodie.girard@example.ch",
+      "nationalId": "756.5588.1049.31",
+      "registeredGp": "Dr Elena Rossi"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "A5100",
+      "patientId": "P1009",
+      "dayOffset": -1,
+      "time": "10:20",
+      "durationMinutes": 20,
+      "clinician": "Dr Martin Weber",
+      "type": "Consultation",
+      "status": "Did not attend"
+    },
+    {
+      "id": "A5001",
+      "patientId": "P1006",
+      "dayOffset": 0,
+      "time": "09:00",
+      "durationMinutes": 20,
+      "clinician": "Dr Elena Rossi",
+      "type": "Wound care",
+      "status": "Booked"
+    },
+    {
+      "id": "A5002",
+      "patientId": "P1001",
+      "dayOffset": 0,
+      "time": "10:00",
+      "durationMinutes": 20,
+      "clinician": "Nadine Favre",
+      "type": "Blood test",
+      "status": "Booked"
+    },
+    {
+      "id": "A5003",
+      "patientId": "P1006",
+      "dayOffset": 0,
+      "time": "11:40",
+      "durationMinutes": 20,
+      "clinician": "Dr Martin Weber",
+      "type": "Telephone consultation",
+      "status": "Booked"
+    },
+    {
+      "id": "A5004",
+      "patientId": "P1004",
+      "dayOffset": 0,
+      "time": "12:00",
+      "durationMinutes": 20,
+      "clinician": "Dr Martin Weber",
+      "type": "Vaccination",
+      "status": "Booked"
+    },
+    {
+      "id": "A5005",
+      "patientId": "P1007",
+      "dayOffset": 0,
+      "time": "13:00",
+      "durationMinutes": 20,
+      "clinician": "Dr Martin Weber",
+      "type": "Consultation",
+      "status": "Booked"
+    },
+    {
+      "id": "A5006",
+      "patientId": "P1009",
+      "dayOffset": 0,
+      "time": "14:20",
+      "durationMinutes": 20,
+      "clinician": "Dr Martin Weber",
+      "type": "Telephone consultation",
+      "status": "Booked"
+    },
+    {
+      "id": "A5007",
+      "patientId": "P1002",
+      "dayOffset": 0,
+      "time": "15:00",
+      "durationMinutes": 20,
+      "clinician": "Nadine Favre",
+      "type": "Wound care",
+      "status": "Booked"
+    },
+    {
+      "id": "A5009",
+      "patientId": "P1007",
+      "dayOffset": 1,
+      "time": "08:00",
+      "durationMinutes": 20,
+      "clinician": "Dr Martin Weber",
+      "type": "Consultation",
+      "status": "Booked"
+    },
+    {
+      "id": "A5010",
+      "patientId": "P1009",
+      "dayOffset": 1,
+      "time": "09:00",
+      "durationMinutes": 20,
+      "clinician": "Dr Elena Rossi",
+      "type": "Vaccination",
+      "status": "Booked"
+    },
+    {
+      "id": "A5011",
+      "patientId": "P1003",
+      "dayOffset": 1,
+      "time": "10:40",
+      "durationMinutes": 20,
+      "clinician": "Dr Martin Weber",
+      "type": "Telephone consultation",
+      "status": "Booked"
+    },
+    {
+      "id": "A5008",
+      "patientId": "P1010",
+      "dayOffset": 1,
+      "time": "16:00",
+      "durationMinutes": 20,
+      "clinician": "Nadine Favre",
+      "type": "Wound care",
+      "status": "Booked"
+    },
+    {
+      "id": "A5012",
+      "patientId": "P1005",
+      "dayOffset": 2,
+      "time": "11:40",
+      "durationMinutes": 20,
+      "clinician": "Nadine Favre",
+      "type": "Blood test",
+      "status": "Booked"
+    },
+    {
+      "id": "A5013",
+      "patientId": "P1002",
+      "dayOffset": 2,
+      "time": "12:40",
+      "durationMinutes": 20,
+      "clinician": "Nadine Favre",
+      "type": "Wound care",
+      "status": "Booked"
+    },
+    {
+      "id": "A5014",
+      "patientId": "P1004",
+      "dayOffset": 3,
+      "time": "13:20",
+      "durationMinutes": 20,
+      "clinician": "Dr Martin Weber",
+      "type": "Telephone consultation",
+      "status": "Booked"
+    },
+    {
+      "id": "A5015",
+      "patientId": "P1012",
+      "dayOffset": 5,
+      "time": "14:00",
+      "durationMinutes": 20,
+      "clinician": "Nadine Favre",
+      "type": "Blood test",
+      "status": "Booked"
+    },
+    {
+      "id": "A5016",
+      "patientId": "P1010",
+      "dayOffset": 7,
+      "time": "15:00",
+      "durationMinutes": 20,
+      "clinician": "Dr Elena Rossi",
+      "type": "Wound care",
+      "status": "Booked"
+    }
+  ]
+}

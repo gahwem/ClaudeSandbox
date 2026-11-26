@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PracticeMate.Api/PracticeMate.Api.csproj" />
+  <Project Path="PracticeMate.Tests/PracticeMate.Tests.csproj" />
+</Solution>

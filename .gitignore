@@ -1,0 +1,10 @@
+bin/
+obj/
+node_modules/
+dist/
+*.user
+.vs/
+.idea/
+# local runtime data (database, encryption keys) – never commit
+backend/PracticeMate.Api/data/
+backend/PracticeMate.Api/wwwroot/
