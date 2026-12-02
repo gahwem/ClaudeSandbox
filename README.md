@@ -1,5 +1,7 @@
 # PracticeMate
 
+> Ce dépôt contient aussi [`yearly-reviews/`](yearly-reviews/README.md) : application d'entretiens annuels (Vue 3 + .NET 10, connexion AD).
+
 A virtual administrative assistant for GP practices. It runs on the practice's own computer, works **alongside** the existing practice system rather than replacing it, and only ever sends **de-identified** text to an AI API.
 
 Prototype status: everything below works end to end with the built-in offline demo provider and synthetic data. See [What has and has not been verified](#what-has-and-has-not-been-verified).

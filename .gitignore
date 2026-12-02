@@ -8,3 +8,5 @@ dist/
 # local runtime data (database, encryption keys) – never commit
 backend/PracticeMate.Api/data/
 backend/PracticeMate.Api/wwwroot/
+yearly-reviews/backend/AnnualReview.Api/data/
+yearly-reviews/backend/AnnualReview.Api/wwwroot/

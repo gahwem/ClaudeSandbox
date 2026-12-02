@@ -1,0 +1,13 @@
+[
+  { "login": "cmorel",   "displayName": "Claire Morel",    "email": "claire.morel@example.ch",    "title": "Directrice",                     "department": "Direction",   "managerLogin": null,      "isHr": false },
+  { "login": "nberset",  "displayName": "Nadia Berset",    "email": "nadia.berset@example.ch",    "title": "Responsable RH",                 "department": "Ressources humaines", "managerLogin": "cmorel", "isHr": true },
+  { "login": "mfavre",   "displayName": "Marc Favre",      "email": "marc.favre@example.ch",      "title": "Responsable développement",      "department": "Développement", "managerLogin": "cmorel", "isHr": false },
+  { "login": "srochat",  "displayName": "Sophie Rochat",   "email": "sophie.rochat@example.ch",   "title": "Responsable support",            "department": "Support",     "managerLogin": "cmorel",  "isHr": false },
+  { "login": "lgerber",  "displayName": "Luca Gerber",     "email": "luca.gerber@example.ch",     "title": "Développeur senior",             "department": "Développement", "managerLogin": "mfavre", "isHr": false },
+  { "login": "ajaquet",  "displayName": "Alice Jaquet",    "email": "alice.jaquet@example.ch",    "title": "Développeuse",                   "department": "Développement", "managerLogin": "mfavre", "isHr": false },
+  { "login": "tbonvin",  "displayName": "Thomas Bonvin",   "email": "thomas.bonvin@example.ch",   "title": "Développeur",                    "department": "Développement", "managerLogin": "mfavre", "isHr": false },
+  { "login": "ecurchod", "displayName": "Elodie Curchod",  "email": "elodie.curchod@example.ch",  "title": "Ingénieure DevOps",              "department": "Développement", "managerLogin": "mfavre", "isHr": false },
+  { "login": "kperrin",  "displayName": "Karim Perrin",    "email": "karim.perrin@example.ch",    "title": "Technicien support",             "department": "Support",     "managerLogin": "srochat", "isHr": false },
+  { "login": "jmeylan",  "displayName": "Julie Meylan",    "email": "julie.meylan@example.ch",    "title": "Technicienne support",           "department": "Support",     "managerLogin": "srochat", "isHr": false },
+  { "login": "rdubois",  "displayName": "Romain Dubois",   "email": "romain.dubois@example.ch",   "title": "Administrateur système",         "department": "Support",     "managerLogin": "srochat", "isHr": false }
+]

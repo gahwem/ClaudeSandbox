@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AnnualReview.Api/AnnualReview.Api.csproj" />
+  <Project Path="AnnualReview.Tests/AnnualReview.Tests.csproj" />
+</Solution>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Negotiate" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageReference Include="System.DirectoryServices.Protocols" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Directory\demo-directory.json" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="AnnualReview.Tests" />
+  </ItemGroup>
+
+</Project>
