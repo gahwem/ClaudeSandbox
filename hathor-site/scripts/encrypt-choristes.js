@@ -26,8 +26,8 @@ execFileSync("npx", [
   "--template-button", "Entrer",
   "--template-remember", "Se souvenir de moi",
   "--template-error", "Mot de passe incorrect",
-  "--template-color-primary", "#8a5a1f",
-  "--template-color-secondary", "#f6f1e7",
+  "--template-color-primary", "#a0522d",
+  "--template-color-secondary", "#f7f1e1",
 ], { stdio: "inherit", env: { ...process.env, STATICRYPT_PASSWORD: pwd } });
 
 rmSync(dir, { recursive: true });

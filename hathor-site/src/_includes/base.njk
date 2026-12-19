@@ -6,6 +6,7 @@
   <title>{% if title %}{{ title }} – {% endif %}{{ site.nom }}</title>
   <meta name="description" content="{{ description or (site.nom + ' – ' + site.accroche) }}">
   {% if prive %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {% if site.logo %}<link rel="icon" href="{{ site.logo }}">{% endif %}
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -13,9 +14,9 @@
     <div class="wrap top-in">
       <a class="logo" href="/">{{ site.nom }}</a>
       <nav>
-        {%- set nav = [["/", "Accueil"], ["/agenda/", "Agenda"], ["/ensemble/", "L'ensemble"], ["/contact/", "Contact"], ["/choristes/", "Choristes"]] %}
-        {%- for item in nav %}
-        <a href="{{ item[0] }}"{% if page.url == item[0] or (item[0] != "/" and page.url.startsWith(item[0])) %} aria-current="page"{% endif %}{% if item[0] == "/choristes/" %} class="nav-private"{% endif %}>{{ item[1] }}</a>
+        {%- set nav = [["/#concerts", "Concerts"], ["/#apropos", "À propos"], ["/#contact", "Contact"], ["/choristes/", "Choristes"]] %}
+        {%- for item in nav %}{% if item[0] != "/#contact" or site.email %}
+        <a href="{{ item[0] }}"{% if page.url == item[0] or (item[0] != "/" and page.url.startsWith(item[0])) %} aria-current="page"{% endif %}{% if item[0] == "/choristes/" %} class="nav-private"{% endif %}>{{ item[1] }}</a>{% endif %}
         {%- endfor %}
       </nav>
     </div>

@@ -1,15 +1,32 @@
 ---
 layout: base.njk
 ---
-<section class="hero">
+<section class="hero" id="accueil">
+  {% if site.logo %}<img class="hero-logo" src="{{ site.logo }}" alt="">{% endif %}
   <h1>{{ site.nom }}</h1>
-  <p class="lead">{{ site.accroche }}</p>
-  {% if site.direction %}<p>{{ site.direction }}</p>{% endif %}
+  <p class="lead">{{ site.accroche }} · Fribourg</p>
 </section>
 
-<section>
-  <h2>Prochains concerts</h2>
-  {% set next = concerts | upcoming | limit(3) %}
-  {% for c in next %}{% include "concert.njk" %}{% else %}<p>Les prochaines dates seront annoncées bientôt.</p>{% endfor %}
-  <p><a href="/agenda/">Tout l'agenda →</a></p>
+<section id="concerts">
+  <h2>Concerts</h2>
+  {% for c in concerts | upcoming %}{% include "concert.njk" %}{% else %}<p>Les prochaines dates seront annoncées ici prochainement.</p>{% endfor %}
+  {% set old = concerts | past %}
+  {% if old.length %}
+  <details class="archives">
+    <summary>Concerts passés ({{ old.length }})</summary>
+    <ul>{% for c in old %}<li><span class="small">{{ c.date | dateShort }} {{ c.date | year }}</span> — {{ c.titre }}, {{ c.lieu }}{% if c.ville %}, {{ c.ville }}{% endif %}</li>{% endfor %}</ul>
+  </details>
+  {% endif %}
 </section>
+
+<section id="apropos">
+  <h2>À propos</h2>
+  {% for p in collections.all %}{% if p.inputPath.endsWith("apropos.md") %}{{ p.content | safe }}{% endif %}{% endfor %}
+</section>
+
+{% if site.email %}
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Pour toute question, une invitation à chanter ou pour rejoindre l'ensemble : <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+</section>
+{% endif %}

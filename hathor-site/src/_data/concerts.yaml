@@ -1,28 +1,13 @@
 # AGENDA DES CONCERTS
-# Un bloc par concert. Les concerts passés passent automatiquement dans « Archives ».
+# Un bloc par concert. Les concerts passés passent automatiquement dans « Concerts passés ».
 # Champs : date (AAAA-MM-JJ, obligatoire), heure, titre, lieu, ville,
 #          programme, direction, prix, billetterie (lien), infos (lien), annule (true/false)
 # Le texte accepte **gras**, *italique* et [liens](https://...).
 
-- date: "2027-03-20"
-  heure: "20:00"
-  titre: Concert de printemps          # EXEMPLE – à remplacer
-  lieu: Temple de la ville
-  ville: Lausanne
-  programme: Œuvres de *Monteverdi*, *Schütz* et *Pärt*
-  prix: "Entrée libre, collecte"
-
-- date: "2027-03-21"
-  heure: "17:00"
-  titre: Concert de printemps          # EXEMPLE – à remplacer
-  lieu: Église Saint-François
-  ville: Genève
-  programme: Œuvres de *Monteverdi*, *Schütz* et *Pärt*
-  prix: "CHF 30.– / 15.– (étudiants)"
-  billetterie: https://example.org
-
-- date: "2026-06-14"
-  heure: "19:00"
-  titre: Concert d'été                 # EXEMPLE – passé, apparaît dans les archives
-  lieu: Abbatiale
-  ville: Romainmôtier
+- date: "2025-12-13"
+  heure: "18:00"
+  titre: « Lumières »
+  programme: En collaboration avec le chœur Plaisir Pyéji
+  lieu: Église du Schönberg
+  ville: Fribourg
+  prix: Entrée libre, collecte
