@@ -18,4 +18,5 @@ Agenda, planning et infos choristes se modifient dans le Sheet, pas dans le code
 ## Règles
 - Tout ce qui est sous `src/choristes/` est chiffré au build (mot de passe partagé).
 - `npm run build` doit passer (sans SHEET_ID : données de `sample-data/`).
+- Session cloud Claude Code : lire le vrai Sheet avec `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt SHEET_ID=1RMhIYH5j_rFPT9TxbRPQ3u0DwFmc7st6h5vMF9G8Heo npm run build`.
 - Publier = commit + push sur `main`.
