@@ -1,32 +1,60 @@
 ---
 layout: base.njk
 ---
-<section class="hero" id="accueil">
-  {% if site.logo %}<img class="hero-logo" src="{{ site.logo }}" alt="">{% endif %}
-  <h1>{{ site.nom }}</h1>
-  <p class="lead">{{ site.accroche }} · Fribourg</p>
+<section class="sec sec-hero" id="accueil"{% if site.images.fond %} style="background-image:url('{{ site.images.fond }}')"{% endif %}>
+  <div class="container">
+    {% include "topbar.njk" %}
+    <header class="row hero-title">
+      <h1><span class="t-ens fx" style="--d:222ms">Ensemble Vocal</span> <span class="t-hat fx" style="--d:444ms">Hathor</span></h1>
+    </header>
+    <div class="row">
+      <div class="hero-logo">{% set src = site.images.logo %}{% set w = 500 %}{% set h = 500 %}{% set label = "Logo" %}{% set cls = "" %}{% set alt = "" %}{% include "img.njk" %}</div>
+    </div>
+  </div>
 </section>
 
-<section id="concerts">
-  <h2>Concerts</h2>
-  {% for c in sheets.concerts | upcoming %}{% include "concert.njk" %}{% else %}<p>Les prochaines dates seront annoncées ici prochainement.</p>{% endfor %}
-  {% set old = sheets.concerts | past %}
-  {% if old.length %}
-  <details class="archives">
-    <summary>Concerts passés ({{ old.length }})</summary>
-    <ul>{% for c in old %}<li><span class="small">{{ c.date | dateShort }} {{ c.date | year }}</span> — {{ c.titre }}, {{ c.lieu }}{% if c.ville %}, {{ c.ville }}{% endif %}</li>{% endfor %}</ul>
-  </details>
-  {% endif %}
+<section class="sec sec-orange" id="concerts">
+  <div class="container">
+    <h2 class="sec-title fx">concerts</h2>
+    <div class="row cards">
+      {% for c in sheets.concerts | upcoming %}
+      <div class="card{% if c.annule %} cancelled{% endif %}">
+        <p>{% if c.annule %}<strong>ANNULÉ</strong><br>{% endif %}{{ c.date | dateFull }}{% if c.heure %} - {{ c.heure | heureH }}{% endif %}<br>
+        {{ c.titre | md | safe }}{% if c.programme %} - {{ c.programme | md | safe }}{% endif %}<br>
+        {{ c.lieu }}{% if c.ville %}, {{ c.ville }}{% endif %}
+        {% if c.prix %}<br>{{ c.prix }}{% endif %}
+        {% if c.billetterie and not c.annule %}<br><a href="{{ c.billetterie }}">billetterie</a>{% endif %}</p>
+      </div>
+      {% else %}
+      <div class="card"><p>Prochaines dates bientôt annoncées</p></div>
+      {% endfor %}
+    </div>
+    {% set old = sheets.concerts | past %}
+    {% if old.length %}
+    <details class="archives">
+      <summary>concerts passés</summary>
+      <ul>{% for c in old %}<li>{{ c.date | dateFull }} – {{ c.titre | md | safe }}, {{ c.lieu }}{% if c.ville %}, {{ c.ville }}{% endif %}</li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+  </div>
 </section>
 
-<section id="apropos">
-  <h2>À propos</h2>
-  {% for p in collections.all %}{% if p.inputPath.endsWith("apropos.md") %}{{ p.content | safe }}{% endif %}{% endfor %}
+<section class="sec sec-beige" id="apropos">
+  <div class="container">
+    <h2 class="sec-title fx">à propos</h2>
+    <div class="row apropos">
+      <div class="apropos-text">{% for p in collections.all %}{% if p.inputPath.endsWith("apropos.md") %}{{ p.content | safe }}{% endif %}{% endfor %}</div>
+      <div class="apropos-img">{% set src = site.images.photo_apropos %}{% set w = 741 %}{% set h = 727 %}{% set label = "Photo à propos" %}{% set cls = "" %}{% set alt = "" %}{% include "img.njk" %}</div>
+    </div>
+  </div>
 </section>
 
-{% if site.email %}
-<section id="contact">
-  <h2>Contact</h2>
-  <p>Pour toute question, une invitation à chanter ou pour rejoindre l'ensemble : <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+<section class="sec sec-orange" id="contact">
+  <div class="container">
+    <h2 class="sec-title fx">contact</h2>
+    <div class="row contact">
+      {% if site.email %}<p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      {% else %}<div class="ph ph-text"><span>Adresse de contact à compléter</span></div>{% endif %}
+    </div>
+  </div>
 </section>
-{% endif %}

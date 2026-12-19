@@ -1,0 +1,9 @@
+<div class="row topbar">
+  <div class="col-logo"><a href="/#accueil" aria-label="{{ site.nom }} – accueil">{% set src = site.images.logo_texte %}{% set w = 212 %}{% set h = 69 %}{% set label = "Logo texte" %}{% set cls = "logo-texte" %}{% set alt = site.nom %}{% include "img.njk" %}</a></div>
+  <nav class="col-menu" aria-label="Navigation principale">
+    {%- set nav = [["/#accueil", "accueil"], ["/#concerts", "concerts"], ["/#apropos", "à propos"], ["/#contact", "contact"], ["/choristes/", "choristes"]] %}
+    <ul class="menu">{% for item in nav %}<li><a href="{{ item[0] }}"{% if item[0] == page.url %} aria-current="page"{% endif %}>{{ item[1] }}</a></li>{% endfor %}</ul>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="menu-mobile" id="menu-mobile" hidden>{% for item in nav %}<li><a href="{{ item[0] }}">{{ item[1] }}</a></li>{% endfor %}</ul>
+  </nav>
+</div>

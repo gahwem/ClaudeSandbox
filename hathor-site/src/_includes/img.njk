@@ -1,0 +1,2 @@
+{#- params: src, w, h, label, cls -#}
+{% if src %}<img class="{{ cls }}" src="{{ src }}" width="{{ w }}" height="{{ h }}" alt="{{ alt or '' }}">{% else %}<div class="ph {{ cls }}" style="aspect-ratio:{{ w }}/{{ h }}"><span>{{ label }}<br><small>{{ w }} × {{ h }}</small></span></div>{% endif %}

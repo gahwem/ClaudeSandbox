@@ -4,31 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} – {% endif %}{{ site.nom }}</title>
-  <meta name="description" content="{{ description or (site.nom + ' – ' + site.accroche) }}">
+  <meta name="description" content="{{ description or 'Hathor, ensemble vocal a cappella fondé à Fribourg en 2024.' }}">
   {% if prive %}<meta name="robots" content="noindex, nofollow">{% endif %}
-  {% if site.logo %}<link rel="icon" href="{{ site.logo }}">{% endif %}
+  {% if site.images.logo %}<link rel="icon" href="{{ site.images.logo }}">{% endif %}
+  <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap top-in">
-      <a class="logo" href="/">{{ site.nom }}</a>
-      <nav>
-        {%- set nav = [["/#concerts", "Concerts"], ["/#apropos", "À propos"], ["/#contact", "Contact"], ["/choristes/", "Choristes"]] %}
-        {%- for item in nav %}{% if item[0] != "/#contact" or site.email %}
-        <a href="{{ item[0] }}"{% if page.url == item[0] or (item[0] != "/" and page.url.startsWith(item[0])) %} aria-current="page"{% endif %}{% if item[0] == "/choristes/" %} class="nav-private"{% endif %}>{{ item[1] }}</a>{% endif %}
-        {%- endfor %}
-      </nav>
-    </div>
-  </header>
-  <main class="wrap">
-    {{ content | safe }}
-  </main>
-  <footer class="foot">
-    <div class="wrap">
-      <p><strong>{{ site.nom }}</strong>{% if site.email %} · <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
-      {% for r in site.reseaux %}{% if r.url %} · <a href="{{ r.url }}">{{ r.nom }}</a>{% endif %}{% endfor %}</p>
-    </div>
-  </footer>
+  {{ content | safe }}
+  <script src="/assets/site.js" defer></script>
 </body>
 </html>

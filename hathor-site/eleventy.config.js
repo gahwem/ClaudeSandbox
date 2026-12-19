@@ -19,6 +19,9 @@ export default function (cfg) {
     new Intl.DateTimeFormat("fr-CH", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(toDate(s)));
   cfg.addFilter("dateShort", (s) =>
     new Intl.DateTimeFormat("fr-CH", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(toDate(s)));
+  cfg.addFilter("dateFull", (s) =>
+    new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(toDate(s)));
+  cfg.addFilter("heureH", (s) => String(s || "").replace(":", "h"));
   cfg.addFilter("day", (s) => toDate(s).getUTCDate());
   cfg.addFilter("monthShort", (s) =>
     new Intl.DateTimeFormat("fr-CH", { month: "short", timeZone: "UTC" }).format(toDate(s)).replace(".", ""));

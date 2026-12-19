@@ -2,36 +2,40 @@
 title: Espace choristes
 permalink: /choristes/
 ---
-<h1>Espace choristes</h1>
-
-<section>
-  <h2>Planning des répétitions</h2>
-  {% set reps = sheets.repetitions | upcoming %}
-  {% if reps.length %}
-  <div class="table-wrap"><table class="planning">
-    <thead><tr><th>Date</th><th>Horaire</th><th>Pupitres</th><th>Programme</th><th>Lieu</th></tr></thead>
-    <tbody>
-    {% for r in reps %}
-      <tr{% if r.annule %} class="cancelled"{% endif %}>
-        <td><strong>{{ r.date | dateShort }}</strong></td>
-        <td>{{ r.debut }}{% if r.fin %}–{{ r.fin }}{% endif %}</td>
-        <td>{{ r.pupitres }}</td>
-        <td>{% if r.annule %}<span class="tag">Annulée</span> {% endif %}{{ r.programme | md | safe }}{% if r.note %}<br><span class="small">{{ r.note | md | safe }}</span>{% endif %}</td>
-        <td class="small">{{ r.lieu or site.lieu_repetitions }}</td>
-      </tr>
-    {% endfor %}
-    </tbody>
-  </table></div>
-  {% else %}<p>Aucune répétition planifiée pour le moment.</p>{% endif %}
+<section class="sec sec-hero sec-hero-small"{% if site.images.fond %} style="background-image:url('{{ site.images.fond }}')"{% endif %}>
+  <div class="container">{% include "topbar.njk" %}</div>
 </section>
 
-<section>
-  <h2>Infos</h2>
-  {% for i in sheets.infos %}
-  <article class="info">
-    <h3>{{ i.titre }}</h3>
-    <p class="small">{{ i.date | dateLong }}</p>
-    {% if i.texte %}<p>{{ i.texte | md | safe }}</p>{% endif %}
-  </article>
-  {% else %}<p>Pas d'info pour le moment.</p>{% endfor %}
+<section class="sec sec-beige" id="repetitions">
+  <div class="container">
+    <h1 class="sec-title fx">répétitions</h1>
+    {% set reps = sheets.repetitions | upcoming %}
+    {% if reps.length %}
+    <div class="table-wrap"><table class="planning">
+      <thead><tr><th>date</th><th>horaire</th><th>pupitres</th><th>programme</th><th>lieu</th></tr></thead>
+      <tbody>
+      {% for r in reps %}
+        <tr{% if r.annule %} class="cancelled"{% endif %}>
+          <td><strong>{{ r.date | dateShort }}</strong></td>
+          <td>{{ r.debut | heureH }}{% if r.fin %}–{{ r.fin | heureH }}{% endif %}</td>
+          <td>{{ r.pupitres }}</td>
+          <td>{% if r.annule %}<strong>ANNULÉE</strong> {% endif %}{{ r.programme | md | safe }}{% if r.note %}<br><em>{{ r.note | md | safe }}</em>{% endif %}</td>
+          <td>{{ r.lieu or site.lieu_repetitions }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}<p class="txt">Aucune répétition planifiée pour le moment.</p>{% endif %}
+  </div>
+</section>
+
+<section class="sec sec-orange" id="infos">
+  <div class="container">
+    <h2 class="sec-title fx">infos</h2>
+    <div class="row cards cards-left">
+      {% for i in sheets.infos %}
+      <div class="card"><p><strong>{{ i.titre }}</strong><br><small>{{ i.date | dateFull }}</small></p>{% if i.texte %}<p>{{ i.texte | md | safe }}</p>{% endif %}</div>
+      {% else %}<div class="card"><p>Pas d'info pour le moment.</p></div>{% endfor %}
+    </div>
+  </div>
 </section>

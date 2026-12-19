@@ -3,7 +3,6 @@ nom: Ensemble Hathor
 accroche: Ensemble vocal
 url: https://ensemble-hathor.ch
 email: ""          # À COMPLÉTER : adresse de contact affichée sur le site
-logo: ""         # À COMPLÉTER : déposer le logo dans src/assets/img/ puis mettre /assets/img/logo.png
 lieu_repetitions: ""   # lieu affiché quand la colonne Lieu des répétitions est vide
 direction: Co-direction Clémence Hirt et Guillaume Castella
 reseaux:
@@ -11,3 +10,11 @@ reseaux:
     url: ""
   - nom: Instagram
     url: ""
+
+# IMAGES – déposer les fichiers dans src/assets/img/ puis indiquer leur chemin (ex. /assets/img/logo.png).
+# Tant qu'un champ est vide, un emplacement réservé de la bonne taille s'affiche.
+images:
+  logo_texte: ""     # bandeau « HATHOR » en haut à gauche (original 424 × 139)
+  logo: ""           # grand logo de l'accueil (original 500 × 500)
+  photo_apropos: ""  # image de la section « à propos » (original 741 × 727)
+  fond: ""           # fond de l'accueil, cuir beige (original 1472 × 832)
