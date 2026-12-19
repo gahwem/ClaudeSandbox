@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ["hathor-site/**", ".github/workflows/hathor-site.yml"]
   schedule:
-    - cron: "17 3 * * *"   # chaque nuit : les concerts/répétitions passés basculent automatiquement
+    - cron: "7 * * * *"    # toutes les heures : reprend les modifications du Google Sheet
   workflow_dispatch:
 
 permissions:
@@ -34,6 +34,7 @@ jobs:
       - run: npm run build
         env:
           CHORISTES_PASSWORD: ${{ secrets.CHORISTES_PASSWORD }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: hathor-site/_site

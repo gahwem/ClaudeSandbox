@@ -1,20 +1,21 @@
 # Site Ensemble Hathor — consignes d'édition
 
-Site statique (Eleventy). Tout le contenu est dans `src/`. Ne jamais toucher au chiffrement ni au workflow sans demande explicite.
+Site statique (Eleventy). Ne jamais toucher au chiffrement ni au workflow sans demande explicite.
 
-## Où modifier quoi
+## Back office : Google Sheet « Ensemble Hathor – Gestion du site »
+https://docs.google.com/spreadsheets/d/1RMhIYH5j_rFPT9TxbRPQ3u0DwFmc7st6h5vMF9G8Heo/edit
+Onglets lus au build (`src/_data/sheets.js`) : **Concerts**, **Répétitions**, **Infos**. Ne pas renommer onglets ni en-têtes.
+Agenda, planning et infos choristes se modifient dans le Sheet, pas dans le code.
+
+## Dans le code
 | Demande | Fichier |
 |---|---|
-| Ajouter / modifier / annuler un concert | `src/_data/concerts.yaml` (annuler : `annule: true`, ne pas supprimer) |
-| Planning des répétitions | `src/_data/repetitions.yaml` (liste `repetitions`) |
-| Info / annonce aux choristes | nouveau fichier `src/choristes/infos/AAAA-MM-JJ-titre-court.md` avec `title`, `date`, `resume` |
-| Texte « À propos » | `src/apropos.md` (affiché sur la page d'accueil) |
-| Nom, e-mail, réseaux sociaux | `src/_data/site.yaml` |
+| Texte « À propos » | `src/apropos.md` |
+| Nom, e-mail, logo, réseaux, lieu de répétition par défaut | `src/_data/site.yaml` |
+| Mise en page / style | `src/index.njk`, `src/choristes/index.njk`, `src/assets/style.css` |
 | Images | `src/assets/img/` (JPEG ≤ 300 Ko, largeur ≤ 1600 px) |
 
 ## Règles
-- Dates toujours entre guillemets au format `"AAAA-MM-JJ"`, heures `"HH:MM"`.
-- Les éléments passés sont masqués/archivés automatiquement : ne pas les supprimer.
-- Tout ce qui est sous `src/choristes/` est chiffré au build (mot de passe partagé). Rien de confidentiel ailleurs.
-- Vérifier avant de publier : `npm run build` doit passer sans erreur.
-- Publier = commit + push sur `main` ; le site est en ligne ~1 min après.
+- Tout ce qui est sous `src/choristes/` est chiffré au build (mot de passe partagé).
+- `npm run build` doit passer (sans SHEET_ID : données de `sample-data/`).
+- Publier = commit + push sur `main`.

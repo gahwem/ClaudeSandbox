@@ -9,8 +9,8 @@ layout: base.njk
 
 <section id="concerts">
   <h2>Concerts</h2>
-  {% for c in concerts | upcoming %}{% include "concert.njk" %}{% else %}<p>Les prochaines dates seront annoncées ici prochainement.</p>{% endfor %}
-  {% set old = concerts | past %}
+  {% for c in sheets.concerts | upcoming %}{% include "concert.njk" %}{% else %}<p>Les prochaines dates seront annoncées ici prochainement.</p>{% endfor %}
+  {% set old = sheets.concerts | past %}
   {% if old.length %}
   <details class="archives">
     <summary>Concerts passés ({{ old.length }})</summary>

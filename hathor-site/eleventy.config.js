@@ -26,9 +26,6 @@ export default function (cfg) {
   cfg.addFilter("limit", (a = [], n) => a.slice(0, n));
   cfg.addFilter("md", (s) => s ? mdInline(String(s)) : "");
 
-  // Infos choristes : fichiers Markdown dans src/choristes/infos/, plus récents d'abord
-  cfg.addCollection("infos", (api) =>
-    api.getFilteredByGlob("src/choristes/infos/*.md").sort((a, b) => b.date - a.date));
 
   return { dir: { input: "src", output: "_site" }, markdownTemplateEngine: "njk" };
 }

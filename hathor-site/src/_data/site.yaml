@@ -4,6 +4,7 @@ accroche: Ensemble vocal
 url: https://ensemble-hathor.ch
 email: ""          # À COMPLÉTER : adresse de contact affichée sur le site
 logo: ""         # À COMPLÉTER : déposer le logo dans src/assets/img/ puis mettre /assets/img/logo.png
+lieu_repetitions: ""   # lieu affiché quand la colonne Lieu des répétitions est vide
 direction: Co-direction Clémence Hirt et Guillaume Castella
 reseaux:
   - nom: Facebook
