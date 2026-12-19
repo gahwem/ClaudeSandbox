@@ -1,0 +1,49 @@
+name: Site Ensemble Hathor
+
+on:
+  push:
+    branches: [main]
+    paths: ["hathor-site/**", ".github/workflows/hathor-site.yml"]
+  schedule:
+    - cron: "17 3 * * *"   # chaque nuit : les concerts/répétitions passés basculent automatiquement
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hathor-site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: hathor-site/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          CHORISTES_PASSWORD: ${{ secrets.CHORISTES_PASSWORD }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: hathor-site/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

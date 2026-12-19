@@ -1,0 +1,30 @@
+# PLANNING DES RÉPÉTITIONS (espace choristes, protégé par mot de passe)
+# Champs : date (AAAA-MM-JJ), debut, fin, lieu, pupitres (ex. "Tutti", "S/A", "T/B"),
+#          programme, note, annule (true/false)
+# Les répétitions passées sont masquées automatiquement.
+
+lieu_habituel: Salle de répétition, adresse à compléter
+
+repetitions:
+  - date: "2027-01-12"
+    debut: "19:30"
+    fin: "22:00"
+    pupitres: Tutti
+    programme: Monteverdi – Beatus vir
+  - date: "2027-01-19"
+    debut: "19:30"
+    fin: "22:00"
+    pupitres: S/A
+    programme: Pärt – Magnificat
+  - date: "2027-01-26"
+    debut: "19:30"
+    fin: "22:00"
+    pupitres: T/B
+    programme: Schütz – Psaumes
+  - date: "2027-02-07"
+    debut: "10:00"
+    fin: "17:00"
+    pupitres: Tutti
+    lieu: Lieu du week-end à préciser
+    programme: Journée de travail – tout le programme
+    note: Pique-nique canadien à midi

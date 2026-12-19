@@ -1,0 +1,14 @@
+<article class="event{% if c.annule %} cancelled{% endif %}">
+  <div class="event-date"><span class="d">{{ c.date | day }}</span><span class="m">{{ c.date | monthShort }}</span><span class="y">{{ c.date | year }}</span></div>
+  <div class="event-body">
+    <h3>{% if c.annule %}<span class="tag">Annulé</span> {% endif %}{{ c.titre }}</h3>
+    <p class="meta">{{ c.date | dateLong }}{% if c.heure %} · {{ c.heure }}{% endif %}<br>{{ c.lieu }}{% if c.ville %}, {{ c.ville }}{% endif %}</p>
+    {% if c.programme %}<p>{{ c.programme | md | safe }}</p>{% endif %}
+    {% if c.direction %}<p class="small">{{ c.direction | md | safe }}</p>{% endif %}
+    {% if c.prix %}<p class="small">{{ c.prix }}</p>{% endif %}
+    {% if c.billetterie or c.infos %}<p class="links">
+      {% if c.billetterie and not c.annule %}<a class="btn" href="{{ c.billetterie }}">Billetterie</a>{% endif %}
+      {% if c.infos %}<a href="{{ c.infos }}">Plus d'infos</a>{% endif %}
+    </p>{% endif %}
+  </div>
+</article>

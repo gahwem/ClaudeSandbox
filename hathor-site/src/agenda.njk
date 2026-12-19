@@ -1,0 +1,15 @@
+---
+layout: base.njk
+title: Agenda
+permalink: /agenda/
+---
+<h1>Agenda</h1>
+{% for c in concerts | upcoming %}{% include "concert.njk" %}{% else %}<p>Aucun concert annoncé pour le moment.</p>{% endfor %}
+
+{% set old = concerts | past %}
+{% if old.length %}
+<details class="archives">
+  <summary>Concerts passés ({{ old.length }})</summary>
+  <ul>{% for c in old %}<li><span class="small">{{ c.date | dateShort }} {{ c.date | year }}</span> — {{ c.titre }}, {{ c.lieu }}{% if c.ville %}, {{ c.ville }}{% endif %}</li>{% endfor %}</ul>
+</details>
+{% endif %}

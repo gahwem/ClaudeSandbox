@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} – {% endif %}{{ site.nom }}</title>
+  <meta name="description" content="{{ description or (site.nom + ' – ' + site.accroche) }}">
+  {% if prive %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href="/">{{ site.nom }}</a>
+      <nav>
+        {%- set nav = [["/", "Accueil"], ["/agenda/", "Agenda"], ["/ensemble/", "L'ensemble"], ["/contact/", "Contact"], ["/choristes/", "Choristes"]] %}
+        {%- for item in nav %}
+        <a href="{{ item[0] }}"{% if page.url == item[0] or (item[0] != "/" and page.url.startsWith(item[0])) %} aria-current="page"{% endif %}{% if item[0] == "/choristes/" %} class="nav-private"{% endif %}>{{ item[1] }}</a>
+        {%- endfor %}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {{ content | safe }}
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>{{ site.nom }}</strong>{% if site.email %} · <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+      {% for r in site.reseaux %}{% if r.url %} · <a href="{{ r.url }}">{{ r.nom }}</a>{% endif %}{% endfor %}</p>
+    </div>
+  </footer>
+</body>
+</html>

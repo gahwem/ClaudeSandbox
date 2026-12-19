@@ -1,0 +1,37 @@
+---
+title: Espace choristes
+permalink: /choristes/
+---
+<h1>Espace choristes</h1>
+
+<section>
+  <h2>Planning des répétitions</h2>
+  {% set reps = repetitions.repetitions | upcoming %}
+  {% if reps.length %}
+  <div class="table-wrap"><table class="planning">
+    <thead><tr><th>Date</th><th>Horaire</th><th>Pupitres</th><th>Programme</th><th>Lieu</th></tr></thead>
+    <tbody>
+    {% for r in reps %}
+      <tr{% if r.annule %} class="cancelled"{% endif %}>
+        <td><strong>{{ r.date | dateShort }}</strong></td>
+        <td>{{ r.debut }}{% if r.fin %}–{{ r.fin }}{% endif %}</td>
+        <td>{{ r.pupitres }}</td>
+        <td>{% if r.annule %}<span class="tag">Annulée</span> {% endif %}{{ r.programme | md | safe }}{% if r.note %}<br><span class="small">{{ r.note | md | safe }}</span>{% endif %}</td>
+        <td class="small">{{ r.lieu or repetitions.lieu_habituel }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p>Aucune répétition planifiée pour le moment.</p>{% endif %}
+</section>
+
+<section>
+  <h2>Infos</h2>
+  {% for i in collections.infos %}
+  <article class="info">
+    <h3><a href="{{ i.url }}">{{ i.data.title }}</a></h3>
+    <p class="small">{{ i.date | dateLong }}</p>
+    {% if i.data.resume %}<p>{{ i.data.resume }}</p>{% endif %}
+  </article>
+  {% else %}<p>Pas d'info pour le moment.</p>{% endfor %}
+</section>

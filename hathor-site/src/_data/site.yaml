@@ -1,0 +1,11 @@
+# Réglages généraux du site
+nom: Ensemble Hathor
+accroche: Ensemble vocal          # À REMPLACER par le texte du site actuel
+url: https://ensemble-hathor.ch
+email: contact@ensemble-hathor.ch  # À VÉRIFIER
+direction: ""                      # ex. "Direction : Prénom Nom"
+reseaux:
+  - nom: Facebook
+    url: ""
+  - nom: Instagram
+    url: ""

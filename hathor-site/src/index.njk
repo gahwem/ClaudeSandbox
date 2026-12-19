@@ -1,0 +1,15 @@
+---
+layout: base.njk
+---
+<section class="hero">
+  <h1>{{ site.nom }}</h1>
+  <p class="lead">{{ site.accroche }}</p>
+  {% if site.direction %}<p>{{ site.direction }}</p>{% endif %}
+</section>
+
+<section>
+  <h2>Prochains concerts</h2>
+  {% set next = concerts | upcoming | limit(3) %}
+  {% for c in next %}{% include "concert.njk" %}{% else %}<p>Les prochaines dates seront annoncées bientôt.</p>{% endfor %}
+  <p><a href="/agenda/">Tout l'agenda →</a></p>
+</section>

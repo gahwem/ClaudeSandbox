@@ -1,0 +1,1 @@
+{ "layout": "info.njk", "permalink": "/choristes/infos/{{ page.fileSlug }}/" }
