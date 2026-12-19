@@ -9,7 +9,7 @@ export default function (cfg) {
   // YAML sans conversion automatique des dates (elles restent des chaînes "AAAA-MM-JJ")
   cfg.addDataExtension("yaml,yml", (c) => yaml.load(c, { schema: yaml.JSON_SCHEMA }));
   cfg.addPassthroughCopy("src/assets");
-  cfg.addPassthroughCopy({ "src/CNAME": "CNAME" });
+  cfg.addPassthroughCopy({ "src/CNAME": "CNAME", "src/.htaccess": ".htaccess" });
 
   cfg.addFilter("upcoming", (list = []) =>
     list.filter((e) => String(e.date) >= today()).sort((a, b) => String(a.date + (a.heure||"")).localeCompare(b.date + (b.heure||""))));

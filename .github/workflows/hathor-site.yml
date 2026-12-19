@@ -1,5 +1,9 @@
 name: Site Ensemble Hathor
 
+# Destination choisie par la variable de dépôt DEPLOY_TARGET :
+#   (vide)  -> GitHub Pages
+#   sftp    -> hébergement Infomaniak (ou tout serveur SFTP), secrets SFTP_HOST, SFTP_USER, SFTP_PASSWORD, SFTP_PATH
+
 on:
   push:
     branches: [main]
@@ -14,8 +18,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: hathor-site
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -35,11 +39,31 @@ jobs:
         env:
           CHORISTES_PASSWORD: ${{ secrets.CHORISTES_PASSWORD }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
-      - uses: actions/upload-pages-artifact@v3
+
+      # --- Infomaniak / SFTP ---
+      - name: Envoi SFTP
+        if: vars.DEPLOY_TARGET == 'sftp'
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_PATH: ${{ secrets.SFTP_PATH }}
+        run: |
+          case "$SFTP_PATH" in ""|"/"|"."|"~"|"./") echo "SFTP_PATH doit être un dossier dédié au site (ex. sites/ensemble-hathor.ch)"; exit 1;; esac
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "
+            set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30;
+            mirror --reverse --delete --verbose --parallel=4 _site/ '$SFTP_PATH';
+            bye"
+
+      # --- GitHub Pages ---
+      - if: vars.DEPLOY_TARGET != 'sftp'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: hathor-site/_site
 
-  deploy:
+  deploy-pages:
+    if: vars.DEPLOY_TARGET != 'sftp'
     needs: build
     runs-on: ubuntu-latest
     environment:

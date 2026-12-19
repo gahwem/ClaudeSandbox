@@ -17,12 +17,25 @@ SHEET_ID=… CHORISTES_PASSWORD=… npm run build       # build de production da
 ```
 
 ## Mise en ligne (une seule fois)
-1. Google Sheet : *Partager → Accès général → Tous les utilisateurs disposant du lien → Lecteur*.
-2. Dépôt GitHub → *Settings → Secrets and variables → Actions* :
-   - `SHEET_ID` = l'identifiant du Sheet (la partie entre `/d/` et `/edit` dans son adresse)
+Le site est construit par GitHub Actions (à chaque modification du code et toutes les heures), puis publié **sur GitHub Pages ou sur un hébergement Infomaniak**.
+
+**Commun aux deux**
+1. Google Sheet : *Partager → Accès général → Tous les utilisateurs disposant du lien → Lecteur* (déjà fait).
+2. Dépôt GitHub → *Settings → Secrets and variables → Actions → Secrets* :
+   - `SHEET_ID` = l'identifiant du Sheet (entre `/d/` et `/edit` dans son adresse)
    - `CHORISTES_PASSWORD` = le mot de passe des choristes
-3. *Settings → Pages* → Source : **GitHub Actions** ; domaine personnalisé `ensemble-hathor.ch`.
-4. Chez le registrar : enregistrements `A` vers 185.199.108.153 / .109 / .110 / .111 et `CNAME www` vers `<compte>.github.io`.
+
+**Option A : Infomaniak (SFTP)**
+1. Manager Infomaniak → *Hébergement Web → FTP / SSH* : créer un utilisateur FTP/SSH dédié au site.
+2. Créer un dossier vide pour le site, par ex. `sites/ensemble-hathor.ch`. **Ne pas réutiliser le dossier du WordPress** : tout fichier du dossier cible qui n'appartient pas au site est supprimé à chaque publication.
+3. Secrets GitHub : `SFTP_HOST` (serveur indiqué par Infomaniak, ex. `xxxx.ftp.infomaniak.com`), `SFTP_USER`, `SFTP_PASSWORD`, `SFTP_PATH` (= le dossier de l'étape 2).
+4. *Variables* (onglet voisin des secrets) : `DEPLOY_TARGET` = `sftp`.
+5. Lancer le workflow une fois (*Actions → Site Ensemble Hathor → Run workflow*), vérifier le dossier, puis dans le Manager Infomaniak : *Sites → ensemble-hathor.ch → Dossier cible* → pointer vers le nouveau dossier. Retour au WordPress = remettre l'ancien dossier.
+6. HTTPS et redirection `www` → sans `www` : gérés par `src/.htaccess` (certificat Let's Encrypt à activer dans le Manager s'il ne l'est pas).
+
+**Option B : GitHub Pages**
+1. *Settings → Pages* → Source : **GitHub Actions** ; domaine personnalisé `ensemble-hathor.ch`.
+2. DNS : enregistrements `A` vers 185.199.108.153 / .109 / .110 / .111 et `CNAME www` vers `<compte>.github.io`.
 
 Si le Sheet est illisible (partage retiré, onglet renommé), le build échoue et **l'ancienne version du site reste en ligne** : rien ne disparaît.
 
